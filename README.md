@@ -1,4 +1,4 @@
-# Netflix | Content Strategy Studio
+# Netflix | Content Strategy Project
 
 An independent Power BI portfolio project exploring where to invest in promotion, discovery and series development using Netflix’s 2025 public engagement data.
 
