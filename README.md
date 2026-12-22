@@ -1,0 +1,31 @@
+# Netflix | Content Strategy Studio
+
+An independent Power BI portfolio project exploring where to invest in promotion, discovery and series development using Netflix’s 2025 public engagement data.
+
+![Choose a starting point](screenshots/01-studio.png)
+
+[Read the case study](CASE-STUDY.md) · [Watch the walkthrough](video/netflix-demo.mp4) · [Explore all 19 pages](screenshots/) · [Review the audit](QA.md)
+
+## Try the report
+
+**[Download Netflix-Portfolio.pbix](downloads/Netflix-Portfolio.pbix?raw=true)** · 40.2 MB · Public · [Download help and checksum](downloads/)
+
+Open the downloaded file in Power BI Desktop for Windows. The data is embedded, so you can explore the report immediately without refreshing or signing in to a hosted report. Remote artwork needs internet access. Use Ctrl+click on navigation buttons in Desktop. Refresh requires local staging files that are excluded from this repository.
+
+1. Start at **Studio → Briefing** for the decision, then open **Simulator** to challenge the budget assumptions.
+2. Try **Franchise** and search for Bridgerton. Choose the series, click a season poster and switch views to hours.
+3. Use **Title index** to find a title, then right-click its native row and choose Drill through → Title detail. Compare two entries in **Compare**.
+4. Open **Global Intelligence** to investigate chart persistence across markets.
+
+![Browse the catalog](screenshots/02-home.png)
+
+## Build
+
+[DuckDB SQL](sql/) covers source cleaning, ranking, sample pair comparisons, period matching and geography. [DAX samples](dax/) include a scenario measure and ordered HTML assembly. These excerpts document the workflow and require staged inputs. The report combines native filters and page actions with HTML, CSS and SVG.
+
+## Sources and credits
+
+[Netflix H1 2025](https://about.netflix.com/en/news/what-we-watched-the-first-half-of-2025) · [Netflix H2 2025](https://about.netflix.com/en/news/what-we-watched-the-second-half-of-2025) · [Country Top 10](https://www.netflix.com/tudum/top10/data/all-weeks-countries.tsv) · [TVmaze](https://www.tvmaze.com/api) (metadata under CC BY-SA, grouped and matched to report entries) · [Natural Earth](https://www.naturalearthdata.com/) · [TMDB](https://www.themoviedb.org/)
+
+This product uses the TMDB API but is not endorsed or certified by TMDB. Netflix trademarks, posters and other third-party artwork belong to their respective owners. This project is unaffiliated with Netflix. No redistribution license for third-party artwork is supplied.
+

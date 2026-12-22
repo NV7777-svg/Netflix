@@ -1,0 +1,31 @@
+VAR setA=TOPN(6,PickA,PickA[PriorityA],ASC,PickA[KeyNo],ASC)
+ VAR firstA=MINX(setA,PickA[PriorityA])
+ VAR stripA="<div class='left rail'><span class='letter'>A</span>" & CONCATENATEX(setA,"<details name='left' class='id" & PickA[KeyNo] & "'" & IF(PickA[PriorityA]=firstA," open","") & ">" & PickA[Tile],"",PickA[PriorityA],ASC) & "</div>" VAR setB=TOPN(6,PickB,PickB[PriorityB],ASC,PickB[KeyNo],ASC)
+ VAR firstB=MINX(setB,PickB[PriorityB])
+ VAR stripB="<div class='right rail'><span class='letter'>B</span>" & CONCATENATEX(setB,"<details name='right' class='id" & PickB[KeyNo] & "'" & IF(PickB[PriorityB]=firstB," open","") & ">" & PickB[Tile],"",PickB[PriorityB],ASC) & "</div>" 
+VAR decisions=CONCATENATEX(setA,CONCATENATEX(setB,
+ VAR codeA=PickA[KeyNo]
+ VAR codeB=PickB[KeyNo]
+ VAR tag="p" & codeA & "x" & codeB
+ VAR styleTag="<style>main:has(.left .id" & codeA & "[open]):has(.right .id" & codeB & "[open]) ." & tag & "{display:block}</style>"
+ VAR choices=CONCATENATEX({1,2,3,4},
+ VAR scenarioNo=[Value]
+ VAR byViews=scenarioNo<=2
+ VAR premium=scenarioNo=2 || scenarioNo=4
+ VAR rawA=IF(byViews,PickA[Plays],PickA[Watch])
+ VAR rawB=IF(byViews,PickB[Plays],PickB[Watch])
+ VAR scoreA=DIVIDE(rawA,IF(premium && rawA>rawB,1.25,1))
+ VAR scoreB=DIVIDE(rawB,IF(premium && rawB>rawA,1.25,1))
+ VAR advantage=DIVIDE(ABS(scoreA-scoreB),MIN(scoreA,scoreB))
+ VAR winner=IF(scoreA>scoreB,"A","B")
+ VAR titleWin=IF(scoreA>scoreB,PickA[Caption],PickB[Caption])
+ VAR metricName=IF(byViews,"views","hours")
+ VAR otherA=IF(byViews,PickA[Watch],PickA[Plays])
+ VAR otherB=IF(byViews,PickB[Watch],PickB[Plays])
+ VAR caution=IF(otherA=otherB,"The other metric is tied.",IF(otherA>otherB,"A","B") & " leads on total " & IF(byViews,"hours.","views."))
+ VAR testPlan=IF(advantage<0.1,"Split the test budget equally","Test " & winner & " first · " & titleWin)
+ VAR explanation=IF(scoreA=scoreB,"Both have the same modeled yield.",winner & " delivers " & FORMAT(advantage,"0.0%") & " more " & metricName & " per dollar under this assumption.") & " " & caution
+ VAR nextTest=IF(byViews,"Compare incremental starts per impression before scaling.","Compare incremental watch hours per dollar. Check for runtime bias.")
+ RETURN "<div class='choice " & SWITCH(scenarioNo,1,"vb",2,"vp",3,"hb","hp") & "'><strong>" & testPlan & "</strong><p>" & explanation & "</p>" & nextTest & "</div>","")
+ RETURN styleTag & "<div class='pair " & tag & "'>" & IF(codeA=codeB,"<strong>Choose a different title on either side.</strong>",choices) & "</div>",""),"")
+ RETURN "<style> *{box-sizing:border-box}body{margin:0;color:#fff;background:#101010;font:17px 'Segoe UI'}main{width:910px;height:656px;position:relative}h1{font:41px Impact;margin:0 0 4px}aside,footer,.note{color:#bdbdbd;font-size:16px}summary{list-style:none;cursor:pointer}summary::-webkit-details-marker{display:none} .switch{position:absolute;right:0;top:7px}.goal{right:198px}.switch summary{padding:9px 17px;background:#272727;border-radius:5px;font-weight:600}.switch summary:hover{background:#454545}.switch[open] summary{background:#eee;color:#111} .switch:not([open]) .on,.switch[open] .off,.choice{display:none} .flex{display:flex;gap:24px;margin-top:17px}.rail{display:flex;gap:10px;position:relative;width:443px;height:369px;padding-left:36px} .letter{position:absolute;left:0;top:20px;font:30px Impact;color:#fa2636} .poster{background:linear-gradient(145deg,#4d202a,#181818);display:flex;align-items:center;justify-content:center;overflow:hidden;border-radius:4px;position:relative;text-align:center;width:100%;height:100%}.poster small{padding:5px;overflow-wrap:anywhere}.poster img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .35s} .rail summary{width:57px;height:77px;opacity:.65;border-radius:4px;transition:.25s}.rail summary:hover img{transform:scale(1.13)}.rail summary:hover,.rail details[open] summary{opacity:1;outline:2px solid white}.rail details[open] summary{outline-color:#ff2335} section{position:absolute;top:92px;left:0;width:100%;height:276px;background:linear-gradient(110deg,#27181c,#191919);animation:up .38s both} section .poster{position:absolute;left:0;top:0;width:154px;height:211px;font:23px Impact}.bio{margin:12px 8px 0 169px}.red{color:#ff5661;text-transform:uppercase;font-size:14px;letter-spacing:1px;font-weight:700}h2{font:26px/1.09 Impact;margin:9px 0 10px;max-height:84px;overflow:auto;overflow-wrap:anywhere}.kpi{color:#ccc;line-height:34px}.kpi b{font-size:24px;color:white;margin-right:6px}footer{position:absolute;bottom:10px;left:13px;line-height:23px} .result{position:absolute;top:475px;width:100%;padding:14px 18px;background:#1d1d1d;border-left:4px solid #e50914;height:140px;overflow:auto}.result strong{font-size:23px}.result p{margin:6px 0}.pair{display:none;animation:up .4s both}.note{position:absolute;top:626px;font-size:15px} main:has(.left details[open]):has(.right details[open]) .prompt{display:none} .goal:not([open]) ~ .cost:not([open]) ~ .result .vb,.goal:not([open]) ~ .cost[open] ~ .result .vp,.goal[open] ~ .cost:not([open]) ~ .result .hb,.goal[open] ~ .cost[open] ~ .result .hp{display:block} @keyframes up{from{opacity:0;transform:translateY(8px)}}@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}} </style><main><h1>HEAD TO HEAD</h1><aside>Choose a poster on each side. Search again to change the shortlist.</aside> <details class=""switch goal""><summary>Goal · <span class=""off"">Views</span><span class=""on"">Hours</span> ⇄</summary></details><details class=""switch cost""><summary><span class=""off"">Equal cost</span><span class=""on"">Leader +25%</span> ⇄</summary></details> " & "<div class='flex'>" & stripA & stripB & "</div><div class='result'><div class='prompt'>Select a poster on each side.</div>" & decisions & "</div><div class='note'>Jul–Dec 2025 · Split below a 10% advantage. Costs are hypothetical. Timing and runtime affect comparisons.</div></main>" 

@@ -1,0 +1,1 @@
+VAR chosen=SELECTEDVALUE(SeasonStore[SeriesName],"Stranger Things") RETURN CONCATENATEX(FILTER(ALL(SeasonStore),SeasonStore[SeriesName]=chosen),SeasonStore[Snippet],"",SeasonStore[Part],ASC)

@@ -1,0 +1,1 @@
+VAR chosen=SELECTEDVALUE(TerritoryData[Market],"United States") RETURN CONCATENATEX(FILTER(ALL(TerritoryData),TerritoryData[Market]=chosen),TerritoryData[Snippet],"",TerritoryData[Part],ASC)
