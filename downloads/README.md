@@ -18,4 +18,4 @@ Get-FileHash -Algorithm SHA256 -LiteralPath .\Netflix-Portfolio.pbix
 
 Expected size is 40,203,076 bytes. The SHA-256 digest for this version is
 
-`69e6138b1550bcc47aa88ed56dc9f63bf4faa5b64d2fc5549a098583d9aa6492`
+`53de3bdd94497ccd87ca9b21f66c7859e22eca6841606d2a05d37d2b228681b4`
