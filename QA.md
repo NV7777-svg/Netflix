@@ -1,5 +1,7 @@
 # Report review
 
+[View the page gallery](screenshots/) · [Verify the PBIX download](downloads/#verify-your-download)
+
 ## Workbook
 
 19 pages inspected in Power BI Desktop. The PBIX passed ZIP integrity checks and contains an imported model. The Public edition has its own [SHA-256 checksum](downloads/). Studio is the opening page. All 159 internal button references point to existing pages. No visual containers were outside their page bounds. Three external trailer actions are present. External destinations and every individual button were not manually tested.
