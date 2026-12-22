@@ -3,3 +3,8 @@
 .DS_Store
 Thumbs.db
 .pbi/
+
+# Local Power BI backups and temporary copies
+*.pbix.bak
+*.pbix.tmp
+~*.pbix
