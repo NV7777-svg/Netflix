@@ -10,7 +10,12 @@ Internet access is needed for remote posters. If your environment blocks custom 
 
 ## Verify your download
 
+In PowerShell, run this command from the folder containing the downloaded report and compare the result with the digest below.
+
+```powershell
+Get-FileHash -Algorithm SHA256 -LiteralPath .\Netflix-Portfolio.pbix
+```
+
 Expected size is 40,203,076 bytes. The SHA-256 digest for this version is
 
 `69e6138b1550bcc47aa88ed56dc9f63bf4faa5b64d2fc5549a098583d9aa6492`
-
