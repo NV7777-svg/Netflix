@@ -2,7 +2,7 @@
 
 Netflix content strategy • July–December 2025 • Independent portfolio study
 
-Start with the [executive briefing](screenshots/10-briefing.png), then test the allocation in the [Power BI report](downloads/). The [video guide](video/) covers the budget change at 0:36.
+Start with the [executive briefing](screenshots/10-briefing.png), then test the allocation in the [Power BI report](downloads/). The [video guide](video/) covers the budget change at 0:47.
 
 ![Studio briefing](screenshots/10-briefing.png)
 

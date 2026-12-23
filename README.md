@@ -4,7 +4,7 @@ An independent Power BI portfolio project exploring where to invest in promotion
 
 [![Choose a starting point](screenshots/01-studio.png)](screenshots/01-studio.png?raw=true)
 
-[Read the case study](CASE-STUDY.md) · [Watch the walkthrough](video/netflix-demo.mp4) · [Explore 19 high-resolution renders](screenshots/) · [Review the audit](QA.md)
+[Read the case study](CASE-STUDY.md) · [Watch the 59-second screen recording](video/netflix-demo.mp4) · [Explore 19 high-resolution renders](screenshots/) · [Review the audit](QA.md)
 
 ## Where should the next campaign run?
 
