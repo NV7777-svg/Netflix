@@ -4,7 +4,7 @@ An independent Power BI portfolio project exploring where to invest in promotion
 
 ## Narrated walkthrough (59 seconds)
 
-https://github.com/user-attachments/assets/fa2df5ea-37f6-45b3-b82c-c6b31de2b942
+https://github.com/user-attachments/assets/7a31842b-e630-454d-8c45-46cb11d06dc2
 
 [Open MP4](video/netflix-demo.mp4) · [Timed captions](video/netflix-demo.vtt) · [Walkthrough guide](video/)
 
