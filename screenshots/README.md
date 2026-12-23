@@ -1,6 +1,8 @@
 # Report gallery
 
-Select any preview for the full-size image. [Open the case study](../CASE-STUDY.md) or [download the report](../downloads/).
+Select a preview to view the **2,720 × 1,600** render. These use the report’s HTML and SVG with recreated Power BI controls. [Original Desktop captures](https://github.com/NV7777-svg/Netflix/tree/b953e601a21dc53eb11d61a4c330865b3e0f4a78/screenshots) · [Rendering notes](../QA.md#gallery-production)
+
+[Open the case study](../CASE-STUDY.md) or [download the report](../downloads/).
 
 ## 01 · Studio
 

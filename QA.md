@@ -22,8 +22,12 @@ Title index remains visible for discovery. Hidden tabs remain accessible to repo
 - Tested Stranger Things 5 drill-through, Bridgerton search and season selection, views versus hours, Brazil market selection, the TV catalog filter, simulated allocation changes, and entry points to secondary pages.
 - Artwork references include 1,260 season images and 4,514 series images. Another 1,971 entries have title cards. Coverage counts reflect mappings. Some matches may be imperfect or URLs may expire. Only selected images were checked live.
 - Native slider labels can have low contrast. Use the upper handles and read the resulting amounts in the main panel. The simulator is hypothetical.
-- The 19 PNGs are cropped Desktop captures scaled from 1,226 × 738 to 1,920 × 1,156. The captioned MP4 is an edited sequence of live Desktop captures with timed pauses. It passed a full decode check.
+- The captioned MP4 is an edited sequence of live Desktop captures with timed pauses. It passed a full decode check.
 
 ## Distribution
 
 Power BI Desktop shows Public for the portfolio edition. The report contains an imported snapshot. The source files for refresh are excluded. No report was deployed to Power BI Service. Third-party images remain subject to their owners’ rights.
+
+## Gallery production
+
+The 19 gallery images are 2,720 × 1,600 PNG renders of the report’s HTML and SVG measures, evaluated in Power BI Desktop. Native navigation, slicers and charts are recreated for the static previews. Spacing, typography and filter lists can differ from Desktop. Linked artwork varies in resolution. See the [original Desktop captures](https://github.com/NV7777-svg/Netflix/tree/b953e601a21dc53eb11d61a4c330865b3e0f4a78/screenshots) for the exact interface.

@@ -2,9 +2,9 @@
 
 An independent Power BI portfolio project exploring where to invest in promotion, discovery and series development using Netflix’s 2025 public engagement data.
 
-![Choose a starting point](screenshots/01-studio.png)
+[![Choose a starting point](screenshots/01-studio.png)](screenshots/01-studio.png?raw=true)
 
-[Read the case study](CASE-STUDY.md) · [Watch the walkthrough](video/netflix-demo.mp4) · [Explore all 19 pages](screenshots/) · [Review the audit](QA.md)
+[Read the case study](CASE-STUDY.md) · [Watch the walkthrough](video/netflix-demo.mp4) · [Explore 19 high-resolution renders](screenshots/) · [Review the audit](QA.md)
 
 ## Where should the next campaign run?
 
@@ -21,7 +21,7 @@ Open the downloaded file in Power BI Desktop for Windows. The data is embedded, 
 3. Use **Title index** to find a title, then right-click its native row and choose Drill through → Title detail. Compare two entries in **Compare**.
 4. Open **Global Intelligence** to investigate chart persistence across markets.
 
-![Browse the catalog](screenshots/02-home.png)
+[![Browse the catalog](screenshots/02-home.png)](screenshots/02-home.png?raw=true)
 
 ## Build
 
@@ -32,3 +32,5 @@ Open the downloaded file in Power BI Desktop for Windows. The data is embedded, 
 [Netflix H1 2025](https://about.netflix.com/en/news/what-we-watched-the-first-half-of-2025) · [Netflix H2 2025](https://about.netflix.com/en/news/what-we-watched-the-second-half-of-2025) · [Country Top 10](https://www.netflix.com/tudum/top10/data/all-weeks-countries.tsv) · [TVmaze](https://www.tvmaze.com/api) (metadata under CC BY-SA, grouped and matched to report entries) · [Natural Earth](https://www.naturalearthdata.com/) · [TMDB](https://www.themoviedb.org/)
 
 This product uses the TMDB API but is not endorsed or certified by TMDB. Netflix trademarks, posters and other third-party artwork belong to their respective owners. This project is unaffiliated with Netflix. No redistribution license for third-party artwork is supplied.
+
+*Previews are high-resolution report renders with recreated native controls. [View the original Desktop captures](https://github.com/NV7777-svg/Netflix/tree/b953e601a21dc53eb11d61a4c330865b3e0f4a78/screenshots).*
