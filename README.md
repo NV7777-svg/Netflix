@@ -4,7 +4,7 @@ An independent Power BI portfolio project exploring where to invest in promotion
 
 ## Narrated walkthrough (59 seconds)
 
-[![Watch Netflix Content Strategy](video/netflix-demo-cover.png)](https://github.com/user-attachments/assets/7a31842b-e630-454d-8c45-46cb11d06dc2)
+![Netflix Content Strategy](video/netflix-demo-cover.png)
 
 <details>
 <summary><strong>Watch here on GitHub</strong></summary>
