@@ -2,9 +2,19 @@
 
 An independent Power BI portfolio project exploring where to invest in promotion, discovery and series development using Netflix’s 2025 public engagement data.
 
+## Narrated walkthrough (59 seconds)
+
+https://github.com/user-attachments/assets/fa2df5ea-37f6-45b3-b82c-c6b31de2b942
+
+[Open MP4](video/netflix-demo.mp4) · [Timed captions](video/netflix-demo.vtt) · [Walkthrough guide](video/)
+
+<details><summary>View the dashboard screenshot</summary>
+
 [![Choose a starting point](screenshots/01-studio.png)](screenshots/01-studio.png?raw=true)
 
-[Read the case study](CASE-STUDY.md) · [Watch the 59-second narrated walkthrough](video/netflix-demo.mp4) · [Explore 19 high-resolution renders](screenshots/) · [Review the audit](QA.md)
+</details>
+
+[Read the case study](CASE-STUDY.md) · [Explore 19 high-resolution renders](screenshots/) · [Review the audit](QA.md)
 
 ## Where should the next campaign run?
 
