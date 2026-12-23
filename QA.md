@@ -22,7 +22,7 @@ Title index remains visible for discovery. Hidden tabs remain accessible to repo
 - Tested Stranger Things 5 drill-through, Bridgerton search and season selection, views versus hours, Brazil market selection, the TV catalog filter, simulated allocation changes, and entry points to secondary pages.
 - Artwork references include 1,260 season images and 4,514 series images. Another 1,971 entries have title cards. Coverage counts reflect mappings. Some matches may be imperfect or URLs may expire. Only selected images were checked live.
 - Native slider labels can have low contrast. Use the upper handles and read the resulting amounts in the main panel. The simulator is hypothetical.
-- The 1080p walkthrough uses live Power BI Desktop recordings with edited pauses, click highlights and captions. The MP4 passed a full decode check.
+- The 1080p walkthrough uses live Power BI Desktop recordings with edited pauses, click highlights, on-screen text and a narrated audio track. The MP4 passed a full decode check.
 
 ## Distribution
 

@@ -3,11 +3,11 @@
 [Watch the screen recording](netflix-demo.mp4) · [Download MP4](netflix-demo.mp4?raw=true) · [Timed captions](netflix-demo.vtt) · [Open the report](../downloads/)
 
 **0:59 · 1080p · 30 fps**  
-Recorded in Power BI Desktop. The edit removes pauses, highlights clicks and keeps the report’s live transitions. Captions carry the narration. There is no audio track.
+Recorded in Power BI Desktop. The edit removes pauses, highlights clicks and keeps the report’s live transitions. The walkthrough uses an AI voiceover generated with Sound. The WebVTT file follows the spoken narration.
 
-## Timed narration script
+## On-screen guide
 
-| Time | Chapter | Narration |
+| Time | Chapter | On-screen text |
 | --- | --- | --- |
 | 0:00 | Content Strategy | Where should Netflix test its next promotion? |
 | 0:04 | Catalog | Start with the most watched titles from July to December 2025. |
