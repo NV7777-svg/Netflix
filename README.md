@@ -2,6 +2,8 @@
 
 An independent Power BI portfolio project exploring where to invest in promotion, discovery and series development using Netflix’s 2025 public engagement data.
 
+**Live preview:** [https://nv7777-svg.github.io/Netflix/](https://nv7777-svg.github.io/Netflix/) — published from the repository root after GitHub Pages is enabled.
+
 ## Narrated walkthrough (59 seconds)
 
 ![Netflix Content Strategy](video/netflix-demo-cover.png)

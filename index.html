@@ -1,0 +1,405 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Netflix Content Strategy Studio · Independent Power BI case study</title>
+  <meta name="description" content="Independent Power BI portfolio preview: where to test Netflix promotion using 2025 public engagement data. Download the report or browse the case study.">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <div class="wrap nav">
+      <a class="brand" href="#top">
+        <strong>Independent portfolio</strong>
+        <span>Content Strategy Studio</span>
+      </a>
+      <nav class="nav-links" aria-label="Page">
+        <a href="#summary">Summary</a>
+        <a href="#findings">Findings</a>
+        <a href="#gallery">Gallery</a>
+        <a href="#report">Report</a>
+        <a class="btn btn-ghost" href="https://github.com/NV7777-svg/Netflix" target="_blank" rel="noopener noreferrer">GitHub</a>
+        <a class="btn btn-primary" href="downloads/Netflix-Portfolio.pbix" download>Download .pbix</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="hero wrap" id="top">
+      <p class="kicker">Power BI · SQL · DAX · July–December 2025</p>
+      <h1>Where should the next campaign run?</h1>
+      <p class="lede">
+        An independent Power BI portfolio project exploring where to invest in promotion, discovery and series development using Netflix’s 2025 public engagement data.
+        Series accounted for <strong>74.1% of ranked hours</strong>, while films delivered <strong>57.2% of views</strong>. The campaign objective changes the allocation.
+      </p>
+      <div class="hero-actions">
+        <a class="btn btn-primary" href="downloads/Netflix-Portfolio.pbix" download>Download Netflix-Portfolio.pbix</a>
+        <a class="btn btn-ghost" href="https://github.com/NV7777-svg/Netflix" target="_blank" rel="noopener noreferrer">View the GitHub repository</a>
+        <a class="btn btn-ghost" href="#walkthrough">Watch the 59-second walkthrough</a>
+      </div>
+      <figure class="hero-media">
+        <img src="video/netflix-demo-cover.png" width="1920" height="1080" alt="Walkthrough cover for the Netflix Content Strategy Power BI report, showing H2 2025 titles including Wednesday, Stranger Things 5, and KPop Demon Hunters.">
+      </figure>
+    </section>
+
+    <section class="wrap" aria-label="Headline metrics">
+      <div class="metrics">
+        <div class="metric">
+          <b>95.45B</b>
+          <span>Ranked hours in H2 2025</span>
+        </div>
+        <div class="metric">
+          <b>74.1%</b>
+          <span>Share of hours from TV</span>
+        </div>
+        <div class="metric">
+          <b>57.2%</b>
+          <span>Share of views from films</span>
+        </div>
+        <div class="metric">
+          <b>16,468</b>
+          <span>Ranked titles and seasons</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="wrap" id="summary">
+      <div class="section-head">
+        <p class="kicker">Executive summary</p>
+        <h2>A hypothetical $100 million test, not a forecast</h2>
+      </div>
+      <div class="grid-2">
+        <div class="prose">
+          <p>
+            A programming team has a hypothetical $100 million promotional budget. The case study asks how much should go to series versus films, which titles merit a second look, and what would justify spending more.
+          </p>
+          <p>
+            The recommended starting point is <strong>$70 million for series and $30 million for films as test ceilings</strong>, with a control group in each market. Release the next tranche only after measuring incremental starts. Historical popularity alone cannot establish a return.
+          </p>
+          <p>
+            At an assumed $2 contribution per incremental start, that split needs 35 million incremental TV starts and 15 million movie starts to break even. At $1, those hurdles double. Report inputs are historical public records. Budgets, contribution assumptions and decisions are illustrative. No internal Netflix information was used.
+          </p>
+          <p>
+            <a href="https://github.com/NV7777-svg/Netflix/blob/main/CASE-STUDY.md" target="_blank" rel="noopener noreferrer">Read the full case study</a>
+            ·
+            <a href="https://github.com/NV7777-svg/Netflix/blob/main/QA.md" target="_blank" rel="noopener noreferrer">Review the audit</a>
+          </p>
+        </div>
+        <figure class="figure">
+          <a href="screenshots/10-briefing.png">
+            <img src="screenshots/10-briefing.png" width="2720" height="1600" alt="Executive briefing page: Where should the next test go? Headline metrics 95.45B hours, 74.1% TV hours, 51.1% matched entries, and 8.95% top 10 film views.">
+          </a>
+          <figcaption>Executive Briefing · July–December 2025. High-resolution report render.</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="wrap" id="findings">
+      <div class="section-head">
+        <p class="kicker">Key findings</p>
+        <h2>Three findings that change the plan</h2>
+      </div>
+      <div class="findings">
+        <article class="finding">
+          <h3>Series lead on time. Films lead on views.</h3>
+          <p>
+            Of 95.45 billion ranked hours, series contributed 70.73 billion (74.1%). Films delivered 13.85 billion of 24.19 billion views (57.2%). Longer runtimes change the answer.
+          </p>
+          <p>
+            Use hours to plan engagement campaigns and views to shortlist broad-reach titles. The ten leading films captured 8.95% of film views, versus 6.68% for the leading TV entries. Keep a discovery budget outside the headline row.
+          </p>
+        </article>
+        <article class="finding">
+          <h3>Look again at the back catalog.</h3>
+          <p>
+            Of 13,409 entries matched across halves, 6,848 held or grew views (51.1%). Stranger Things season one rose from 14.3 million to 56.6 million views. Season five posted 93.5 million, compared with season four’s 43.0 million in the same half.
+          </p>
+          <p>
+            Test a recap and a season-one placement alongside a related release. Measure seven-day follow-on starts against a randomized holdout. Aggregate views cannot tell us how many viewers progressed between seasons or whether the new release caused the lift.
+          </p>
+        </article>
+        <article class="finding">
+          <h3>Require a financial hurdle.</h3>
+          <p>
+            At an assumed $2 contribution per incremental start, the proposed split needs 35 million incremental TV starts and 15 million movie starts to break even. Pilot in markets with repeat chart appearances, compare against similar markets, and stop expanding if incremental contribution falls short of spend.
+          </p>
+          <p>
+            For renewals, obtain completion, rights, production costs and release-window evidence before approving a commitment.
+          </p>
+        </article>
+      </div>
+
+      <div class="grid-2" style="margin-top: 20px;">
+        <figure class="figure">
+          <a href="screenshots/15-franchise.png">
+            <img src="screenshots/15-franchise.png" width="2720" height="1600" alt="Franchise page for Stranger Things showing season one views rising from 14.3 million in H1 2025 to 56.6 million in H2 2025.">
+          </a>
+          <figcaption>Franchise · Stranger Things season review. Catalog test before renewal.</figcaption>
+        </figure>
+        <figure class="figure">
+          <a href="screenshots/11-simulator.png">
+            <img src="screenshots/11-simulator.png" width="2720" height="1600" alt="Investment simulator with a $100 million test budget, 70 percent TV allocation, $70 million for TV shows and $30 million for movies.">
+          </a>
+          <figcaption>Investment Simulator · $100M test, 70% TV / 30% movies. Values are hypothetical.</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="wrap" id="walkthrough">
+      <div class="section-head">
+        <p class="kicker">Narrated walkthrough</p>
+        <h2>59 seconds in Power BI Desktop</h2>
+        <p class="lede">Recorded in Power BI Desktop at 1080p and 30 fps. The edit removes pauses, highlights clicks and keeps the report’s live transitions. Timed captions follow the spoken narration.</p>
+      </div>
+      <div class="video-frame">
+        <video controls preload="metadata" poster="video/netflix-demo-cover.png" width="1920" height="1080">
+          <source src="video/netflix-demo.mp4" type="video/mp4">
+          <track kind="captions" src="video/netflix-demo.vtt" srclang="en" label="English" default>
+          <a href="video/netflix-demo.mp4">Download the MP4 walkthrough</a>
+        </video>
+      </div>
+      <p class="caption" style="margin-top: 12px;">
+        <a href="video/netflix-demo.mp4">Open MP4</a>
+        ·
+        <a href="video/netflix-demo.vtt">Timed captions</a>
+        ·
+        <a href="https://github.com/NV7777-svg/Netflix/blob/main/video/README.md" target="_blank" rel="noopener noreferrer">Walkthrough guide</a>
+      </p>
+    </section>
+
+    <section class="wrap" id="gallery">
+      <div class="section-head">
+        <p class="kicker">Report gallery</p>
+        <h2>19 high-resolution renders</h2>
+        <p class="lede">
+          These 2,720 × 1,600 previews use the report’s HTML and SVG with recreated Power BI controls.
+          <a href="https://github.com/NV7777-svg/Netflix/blob/main/screenshots/README.md" target="_blank" rel="noopener noreferrer">Open the gallery index</a>
+          ·
+          <a href="https://github.com/NV7777-svg/Netflix/tree/b953e601a21dc53eb11d61a4c330865b3e0f4a78/screenshots" target="_blank" rel="noopener noreferrer">View the original Desktop captures</a>
+        </p>
+      </div>
+      <div class="gallery">
+        <a href="screenshots/01-studio.png">
+          <figure>
+            <img src="screenshots/01-studio.png" width="2720" height="1600" loading="lazy" alt="Studio page: Who's exploring? Starting points for Executive, Content Strategy, and Marketing.">
+            <figcaption>01 · Studio</figcaption>
+          </figure>
+        </a>
+        <a href="screenshots/02-home.png">
+          <figure>
+            <img src="screenshots/02-home.png" width="2720" height="1600" loading="lazy" alt="Home page showing Top 10 TV shows and Top 10 movies for July–December 2025.">
+            <figcaption>02 · Home</figcaption>
+          </figure>
+        </a>
+        <a href="screenshots/03-tv.png">
+          <figure>
+            <img src="screenshots/03-tv.png" width="2720" height="1600" loading="lazy" alt="TV Shows page highlighting Wednesday Season 2 as number one by views.">
+            <figcaption>03 · TV Shows</figcaption>
+          </figure>
+        </a>
+        <a href="screenshots/04-movies.png">
+          <figure>
+            <img src="screenshots/04-movies.png" width="2720" height="1600" loading="lazy" alt="Movies page highlighting KPop Demon Hunters as number one by views.">
+            <figcaption>04 · Movies</figcaption>
+          </figure>
+        </a>
+        <a href="screenshots/05-investment.png">
+          <figure>
+            <img src="screenshots/05-investment.png" width="2720" height="1600" loading="lazy" alt="Investment page comparing franchise development, series discovery, and catalogue placement.">
+            <figcaption>05 · Investment</figcaption>
+          </figure>
+        </a>
+        <a href="screenshots/06-rankings.png">
+          <figure>
+            <img src="screenshots/06-rankings.png" width="2720" height="1600" loading="lazy" alt="Rankings page listing the top 10 TV shows and movies by views.">
+            <figcaption>06 · Rankings</figcaption>
+          </figure>
+        </a>
+        <a href="screenshots/07-compare.png">
+          <figure>
+            <img src="screenshots/07-compare.png" width="2720" height="1600" loading="lazy" alt="Compare page showing Wednesday Season 2 head to head with KPop Demon Hunters.">
+            <figcaption>07 · Compare</figcaption>
+          </figure>
+        </a>
+        <a href="screenshots/08-chart.png">
+          <figure>
+            <img src="screenshots/08-chart.png" width="2720" height="1600" loading="lazy" alt="Chart detail scatter plot of views versus watch time for top TV shows and movies.">
+            <figcaption>08 · Chart detail</figcaption>
+          </figure>
+        </a>
+        <a href="screenshots/09-index.png">
+          <figure>
+            <img src="screenshots/09-index.png" width="2720" height="1600" loading="lazy" alt="Title index covering 16,468 entries for July–December 2025.">
+            <figcaption>09 · Title index</figcaption>
+          </figure>
+        </a>
+        <a href="screenshots/10-briefing.png">
+          <figure>
+            <img src="screenshots/10-briefing.png" width="2720" height="1600" loading="lazy" alt="Executive Briefing page with H2 2025 headline metrics and two investment prompts.">
+            <figcaption>10 · Executive Briefing</figcaption>
+          </figure>
+        </a>
+        <a href="screenshots/11-simulator.png">
+          <figure>
+            <img src="screenshots/11-simulator.png" width="2720" height="1600" loading="lazy" alt="Investment Simulator showing a $100 million budget split of 70 percent TV and 30 percent movies.">
+            <figcaption>11 · Investment Simulator</figcaption>
+          </figure>
+        </a>
+        <a href="screenshots/12-dna.png">
+          <figure>
+            <img src="screenshots/12-dna.png" width="2720" height="1600" loading="lazy" alt="Content DNA page comparing genre catalog efficiency, with Animation at 1.89 times proportional demand.">
+            <figcaption>12 · Content DNA</figcaption>
+          </figure>
+        </a>
+        <a href="screenshots/13-global.png">
+          <figure>
+            <img src="screenshots/13-global.png" width="2720" height="1600" loading="lazy" alt="Global Intelligence page for the United States with film and TV chart leaders.">
+            <figcaption>13 · Global Intelligence</figcaption>
+          </figure>
+        </a>
+        <a href="screenshots/14-history.png">
+          <figure>
+            <img src="screenshots/14-history.png" width="2720" height="1600" loading="lazy" alt="History page of returning titles, led by Stranger Things season one at 56.6 million views.">
+            <figcaption>14 · History</figcaption>
+          </figure>
+        </a>
+        <a href="screenshots/15-franchise.png">
+          <figure>
+            <img src="screenshots/15-franchise.png" width="2720" height="1600" loading="lazy" alt="Franchise page for Stranger Things with season art and H1 to H2 view change.">
+            <figcaption>15 · Franchise</figcaption>
+          </figure>
+        </a>
+        <a href="screenshots/16-shortlist.png">
+          <figure>
+            <img src="screenshots/16-shortlist.png" width="2720" height="1600" loading="lazy" alt="Continue Exploring shortlist page featuring Wednesday Season 2.">
+            <figcaption>16 · Continue Exploring</figcaption>
+          </figure>
+        </a>
+        <a href="screenshots/17-presentation.png">
+          <figure>
+            <img src="screenshots/17-presentation.png" width="2720" height="1600" loading="lazy" alt="Presentation slide stating that the ten most viewed films earned 8.95 percent of ranked film views.">
+            <figcaption>17 · Presentation</figcaption>
+          </figure>
+        </a>
+        <a href="screenshots/18-title-detail.png">
+          <figure>
+            <img src="screenshots/18-title-detail.png" width="2720" height="1600" loading="lazy" alt="Title detail for Stranger Things 5 with 93.5 million views and 879.7 million hours.">
+            <figcaption>18 · Title detail</figcaption>
+          </figure>
+        </a>
+        <a href="screenshots/19-behind.png">
+          <figure>
+            <img src="screenshots/19-behind.png" width="2720" height="1600" loading="lazy" alt="Behind the Dashboard page describing DuckDB ranking, Power BI filters, and HTML plus SVG rendering.">
+            <figcaption>19 · Behind the Dashboard</figcaption>
+          </figure>
+        </a>
+      </div>
+    </section>
+
+    <section class="wrap" id="report">
+      <div class="section-head">
+        <p class="kicker">Try the report</p>
+        <h2>Download the public Power BI snapshot</h2>
+      </div>
+      <div class="grid-2">
+        <div class="card">
+          <h3>Netflix-Portfolio.pbix · 40.2 MB · Public</h3>
+          <p>
+            Open the downloaded file in Power BI Desktop for Windows. The data is embedded, so you can explore the report immediately without refreshing or signing in to a hosted report. Remote artwork needs internet access. Use Ctrl+click on navigation buttons in Desktop. Refresh requires local staging files that are excluded from this repository.
+          </p>
+          <ol class="steps">
+            <li>Start at Studio → Briefing for the decision, then open Simulator to challenge the budget assumptions.</li>
+            <li>Try Franchise and search for Bridgerton. Choose the series, click a season poster and switch views to hours.</li>
+            <li>Use Title index to find a title, then right-click its native row and choose Drill through → Title detail. Compare two entries in Compare.</li>
+            <li>Open Global Intelligence to investigate chart persistence across markets.</li>
+          </ol>
+          <div class="cta-row">
+            <a class="btn btn-primary" href="downloads/Netflix-Portfolio.pbix" download>Download Netflix-Portfolio.pbix</a>
+            <a class="btn btn-ghost" href="https://github.com/NV7777-svg/Netflix" target="_blank" rel="noopener noreferrer">View the GitHub repository</a>
+          </div>
+          <div class="meta-list">
+            <div>Expected size: 40,203,076 bytes</div>
+            <div>SHA-256</div>
+            <div class="checksum">53de3bdd94497ccd87ca9b21f66c7859e22eca6841606d2a05d37d2b228681b4</div>
+            <div><a href="https://github.com/NV7777-svg/Netflix/blob/main/downloads/README.md" target="_blank" rel="noopener noreferrer">Download help and checksum</a></div>
+          </div>
+        </div>
+        <figure class="figure">
+          <a href="screenshots/02-home.png">
+            <img src="screenshots/02-home.png" width="2720" height="1600" alt="Home catalog preview with Top 10 TV shows and movies from the second half of 2025.">
+          </a>
+          <figcaption>Browse the catalog · Home page render.</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="wrap" id="build">
+      <div class="section-head">
+        <p class="kicker">Build</p>
+        <h2>SQL, DAX, and a documented audit</h2>
+      </div>
+      <div class="grid-3">
+        <article class="card">
+          <h3>DuckDB SQL</h3>
+          <p>
+            Source cleaning, ranking, sample pair comparisons, period matching and geography. The 16,468 ranked entries exclude aggregate residuals. Seasons count separately. Unmatched history remains missing.
+          </p>
+          <p><a href="https://github.com/NV7777-svg/Netflix/blob/main/sql/README.md" target="_blank" rel="noopener noreferrer">SQL notes</a> · <a href="https://github.com/NV7777-svg/Netflix/blob/main/sql/analysis.sql" target="_blank" rel="noopener noreferrer">analysis.sql</a> · <a href="https://github.com/NV7777-svg/Netflix/blob/main/sql/strategy.sql" target="_blank" rel="noopener noreferrer">strategy.sql</a></p>
+        </article>
+        <article class="card">
+          <h3>DAX samples</h3>
+          <p>
+            Four measures return HTML for Compare, Investment Simulator, Franchise and Global Intelligence. The scenario measure assembles the budget split and break-even targets.
+          </p>
+          <p><a href="https://github.com/NV7777-svg/Netflix/blob/main/dax/README.md" target="_blank" rel="noopener noreferrer">DAX notes</a></p>
+        </article>
+        <article class="card">
+          <h3>How the score works</h3>
+          <p>
+            The opportunity score weights cohort-relative views at 45%, hours rank at 30% and capped half-over-half performance at 25%. Missing history gets half credit on that component. It prioritizes review and does not estimate ROI.
+          </p>
+          <p><a href="https://github.com/NV7777-svg/Netflix/blob/main/QA.md" target="_blank" rel="noopener noreferrer">QA notes</a> · 19 pages inspected · 159 internal button references checked</p>
+        </article>
+      </div>
+      <div class="note" style="margin-top: 16px;">
+        <p>
+          Netflix views are hours divided by runtime, rounded in the source. They do not count unique viewers, subscriptions or completions. Availability windows vary. Country Top 10 placements measure chart presence, with 10 points for first down to one for tenth. They cannot yield local audience totals.
+        </p>
+      </div>
+    </section>
+
+    <section class="wrap" id="sources">
+      <div class="section-head">
+        <p class="kicker">Sources and credits</p>
+        <h2>Public data, third-party artwork</h2>
+      </div>
+      <p class="sources">
+        <a href="https://about.netflix.com/en/news/what-we-watched-the-first-half-of-2025" target="_blank" rel="noopener noreferrer">Netflix H1 2025</a>
+        <a href="https://about.netflix.com/en/news/what-we-watched-the-second-half-of-2025" target="_blank" rel="noopener noreferrer">Netflix H2 2025</a>
+        <a href="https://www.netflix.com/tudum/top10/data/all-weeks-countries.tsv" target="_blank" rel="noopener noreferrer">Country Top 10</a>
+        <a href="https://www.tvmaze.com/api" target="_blank" rel="noopener noreferrer">TVmaze</a>
+        <a href="https://www.naturalearthdata.com/" target="_blank" rel="noopener noreferrer">Natural Earth</a>
+        <a href="https://www.themoviedb.org/" target="_blank" rel="noopener noreferrer">TMDB</a>
+      </p>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <p>This product uses the TMDB API but is not endorsed or certified by TMDB. Netflix trademarks, posters and other third-party artwork belong to their respective owners. This project is unaffiliated with Netflix. No redistribution license for third-party artwork is supplied.</p>
+      <p>Previews are high-resolution report renders with recreated native controls. TVmaze metadata is used under CC BY-SA, grouped and matched to report entries.</p>
+      <p>
+        <a href="https://github.com/NV7777-svg/Netflix" target="_blank" rel="noopener noreferrer">NV7777-svg/Netflix</a>
+        ·
+        <a href="https://github.com/NV7777-svg/Netflix/blob/main/README.md" target="_blank" rel="noopener noreferrer">README</a>
+        ·
+        <a href="https://github.com/NV7777-svg/Netflix/blob/main/CASE-STUDY.md" target="_blank" rel="noopener noreferrer">Case study</a>
+      </p>
+    </div>
+  </footer>
+</body>
+</html>
