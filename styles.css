@@ -364,11 +364,35 @@ h2 {
   font-size: 1.02rem;
 }
 
-.takeaway strong {
+.takeaway strong,
+.points strong {
   color: var(--text);
   font-family: var(--mono);
   font-weight: 500;
   font-size: 0.95em;
+}
+
+.points {
+  margin: 0;
+  padding: 0 0 0 1.1rem;
+  max-width: 46ch;
+  color: var(--muted);
+  font-size: 0.98rem;
+}
+
+.points li + li {
+  margin-top: 7px;
+}
+
+.copy-chapter .points,
+.copy-portal .points {
+  max-width: 42ch;
+}
+
+.panel-reel .points,
+.panel-finale .points {
+  max-width: 62ch;
+  font-size: 0.94rem;
 }
 
 .panel {
@@ -404,8 +428,9 @@ h2 {
   margin-bottom: 10px;
 }
 
-.panel-reel .takeaway {
-  font-size: 0.95rem;
+.panel-reel .takeaway,
+.panel-reel .points {
+  font-size: 0.92rem;
 }
 
 .panel-reel .video-frame {
@@ -560,6 +585,18 @@ h2 {
   font-size: 0.86rem;
 }
 
+.credits .sources {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 14px;
+  margin: 0 0 10px;
+}
+
+.credits .points {
+  max-width: 78ch;
+  font-size: 0.84rem;
+}
+
 .credits a {
   color: var(--muted);
 }
@@ -645,7 +682,7 @@ h2 {
 @media (max-width: 860px) {
   :root {
     --hud-top: 84px;
-    --hud-bottom: 78px;
+    --hud-bottom: 108px;
   }
 
   .hud-top,
@@ -731,20 +768,52 @@ h2 {
   .panel-finale {
     overflow: auto;
     -webkit-overflow-scrolling: touch;
-    padding-bottom: calc(var(--hud-bottom) + 28px);
+    bottom: var(--hud-bottom);
+    padding-bottom: 8px;
+  }
+
+  .panel-finale {
+    gap: 6px;
+    padding-top: calc(var(--hud-top) + 4px);
+  }
+
+  .panel-finale .overline {
+    margin-bottom: 8px;
   }
 
   .panel-finale h2 {
-    font-size: 1.7rem;
+    font-size: 1.42rem;
+    margin-bottom: 6px;
   }
 
-  .panel-finale .takeaway,
-  .panel-finale .credits {
-    font-size: 0.86rem;
+  .panel-finale .points,
+  .panel-finale .credits,
+  .panel-finale .credits .points {
+    font-size: 0.82rem;
   }
 
-  .panel-finale .credits {
-    padding-bottom: 18px;
+  .panel-finale .points li + li {
+    margin-top: 4px;
+  }
+
+  .panel-finale .artifact {
+    padding: 10px 12px;
+    gap: 4px;
+  }
+
+  .panel-finale .checksum {
+    font-size: 0.7rem;
+  }
+
+  .panel-finale .credits .sources {
+    margin-bottom: 6px;
+    gap: 6px 12px;
+  }
+
+  .copy-chapter .points,
+  .copy-portal .points,
+  .static-section .points {
+    max-width: none;
   }
 
   .film-card {
