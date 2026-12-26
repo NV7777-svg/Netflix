@@ -3,12 +3,12 @@
 
   var REDUCE = window.matchMedia("(prefers-reduced-motion: reduce)");
   var CHAPTERS = [
-    { id: 1, start: 0.0, end: 0.16, hint: "Scroll into the report" },
-    { id: 2, start: 0.16, end: 0.34, hint: "Next: the back catalog" },
-    { id: 3, start: 0.34, end: 0.52, hint: "Next: the financial hurdle" },
-    { id: 4, start: 0.52, end: 0.68, hint: "Next: walkthrough and pages" },
-    { id: 5, start: 0.68, end: 0.86, hint: "Next: download and credits" },
-    { id: 6, start: 0.86, end: 1.0, hint: "Download the public snapshot" }
+    { id: 1, start: 0.0, end: 0.16, settle: 0.06, hint: "Scroll into the report" },
+    { id: 2, start: 0.16, end: 0.34, settle: 0.25, hint: "Next: the back catalog" },
+    { id: 3, start: 0.34, end: 0.52, settle: 0.43, hint: "Next: the financial hurdle" },
+    { id: 4, start: 0.52, end: 0.68, settle: 0.6, hint: "Next: walkthrough and pages" },
+    { id: 5, start: 0.68, end: 0.86, settle: 0.77, hint: "Next: download and credits" },
+    { id: 6, start: 0.86, end: 1.0, settle: 0.94, hint: "Download the public snapshot" }
   ];
   var CAMERA = [
     { t: 0.0, x: 0, y: 10, z: -180, ry: 0 },
@@ -69,6 +69,9 @@
   var lightboxIndex = 0;
   var visiblePages = PAGES.slice();
   var lastFocus = null;
+  var lockedChapter = 0;
+  var jumpDest = null;
+  var reduceScrollBound = false;
 
   function clamp(value, min, max) {
     return Math.min(max, Math.max(min, value));
@@ -87,12 +90,82 @@
   }
 
   function chapterAt(progress) {
+    var best = CHAPTERS[0];
+    var bestOpacity = -1;
+    var bestDistance = Infinity;
     for (var i = 0; i < CHAPTERS.length; i += 1) {
-      if (progress <= CHAPTERS[i].end || i === CHAPTERS.length - 1) {
-        return CHAPTERS[i];
+      var chapter = CHAPTERS[i];
+      var opacity = chapterOpacity(progress, chapter);
+      var distance = Math.abs(progress - chapter.settle);
+      if (opacity > bestOpacity + 0.0001) {
+        best = chapter;
+        bestOpacity = opacity;
+        bestDistance = distance;
+      } else if (Math.abs(opacity - bestOpacity) <= 0.0001 && distance < bestDistance) {
+        best = chapter;
+        bestDistance = distance;
       }
     }
-    return CHAPTERS[CHAPTERS.length - 1];
+    return best;
+  }
+
+  function chapterById(id) {
+    return CHAPTERS[id - 1] || CHAPTERS[0];
+  }
+
+  function runwayMax() {
+    if (!runway) return 0;
+    return Math.max(0, runway.offsetHeight - window.innerHeight);
+  }
+
+  function updateHud(chapter) {
+    if (chapterCount) {
+      chapterCount.textContent = pad(chapter.id) + " / 06";
+    }
+    if (nextHint) {
+      nextHint.textContent = chapter.hint;
+    }
+    dots.forEach(function (dot) {
+      var active = Number(dot.getAttribute("data-jump")) === chapter.id;
+      dot.classList.toggle("is-active", active);
+      if (active) dot.setAttribute("aria-current", "true");
+      else dot.removeAttribute("aria-current");
+    });
+  }
+
+  function staticChapterAtScroll() {
+    var focusY = window.innerHeight * 0.32;
+    var bestId = 1;
+    var bestScore = -Infinity;
+    for (var id = 1; id <= 6; id += 1) {
+      var section = document.getElementById("static-" + id);
+      if (!section) continue;
+      var rect = section.getBoundingClientRect();
+      var visible = Math.min(rect.bottom, window.innerHeight) - Math.max(rect.top, 0);
+      var score = visible - Math.abs(rect.top - focusY) * 0.15;
+      if (rect.top <= focusY && rect.bottom >= focusY) score += 1000;
+      if (score > bestScore) {
+        bestScore = score;
+        bestId = id;
+      }
+    }
+    if (window.scrollY <= 2) return chapterById(1);
+    if (window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 2) {
+      return chapterById(6);
+    }
+    return chapterById(bestId);
+  }
+
+  function syncNavFromScroll() {
+    if (REDUCE.matches || !motionOn) {
+      updateHud(lockedChapter ? chapterById(lockedChapter) : staticChapterAtScroll());
+      return;
+    }
+    if (lockedChapter) {
+      updateHud(chapterById(lockedChapter));
+      return;
+    }
+    updateHud(chapterAt(targetProgress));
   }
 
   function chapterOpacity(progress, chapter) {
@@ -130,15 +203,15 @@
   }
 
   function readScrollProgress() {
-    if (!runway) return 0;
-    var max = runway.offsetHeight - window.innerHeight;
+    var max = runwayMax();
     if (max <= 0) return 0;
     return clamp(window.scrollY / max, 0, 1);
   }
 
-  function applyScene(progress) {
+  function applyScene(progress, navProgress) {
     var cam = sampleCamera(progress);
-    var chapter = chapterAt(progress);
+    var chapterProgress = typeof navProgress === "number" ? navProgress : progress;
+    var chapter = lockedChapter ? chapterById(lockedChapter) : chapterAt(chapterProgress);
     var reelMix = clamp((progress - 0.66) / 0.06, 0, 1);
     var finaleMix = clamp((progress - 0.86) / 0.05, 0, 1);
     var hideWorld = Math.max(reelMix, finaleMix);
@@ -187,21 +260,12 @@
     copies.forEach(function (node) {
       var id = Number(node.getAttribute("data-copy"));
       var chapterDef = CHAPTERS[id - 1];
-      var opacity = chapterOpacity(progress, chapterDef);
+      var opacity = chapterOpacity(chapterProgress, chapterDef);
       node.style.opacity = String(opacity);
       node.style.pointerEvents = opacity > 0.55 ? "auto" : "none";
     });
 
-    if (chapterCount) {
-      chapterCount.textContent = pad(chapter.id) + " / 06";
-    }
-    if (nextHint) {
-      nextHint.textContent = chapter.hint;
-    }
-    dots.forEach(function (dot) {
-      var active = Number(dot.getAttribute("data-jump")) === chapter.id;
-      dot.classList.toggle("is-active", active);
-    });
+    updateHud(chapter);
   }
 
   function tick() {
@@ -209,26 +273,58 @@
     if (Math.abs(smoothProgress - targetProgress) < 0.00015) {
       smoothProgress = targetProgress;
     }
-    applyScene(smoothProgress);
+    applyScene(smoothProgress, targetProgress);
     rafId = window.requestAnimationFrame(tick);
+  }
+
+  function releaseLockIfArrived() {
+    if (!lockedChapter || jumpDest === null) return;
+    if (Math.abs(window.scrollY - jumpDest) <= 2) {
+      lockedChapter = 0;
+      jumpDest = null;
+    }
   }
 
   function onScroll() {
     targetProgress = readScrollProgress();
+    releaseLockIfArrived();
+    syncNavFromScroll();
+  }
+
+  function onReduceScroll() {
+    releaseLockIfArrived();
+    syncNavFromScroll();
+  }
+
+  function onScrollEnd() {
+    lockedChapter = 0;
+    jumpDest = null;
+    if (motionOn) targetProgress = readScrollProgress();
+    syncNavFromScroll();
   }
 
   function jumpToChapter(id) {
+    var chapter = chapterById(id);
+    lockedChapter = chapter.id;
+    updateHud(chapter);
     if (REDUCE.matches || !motionOn) {
-      var staticTarget = document.getElementById("static-" + id);
-      if (staticTarget) staticTarget.scrollIntoView({ block: "start" });
+      var staticTarget = document.getElementById("static-" + chapter.id);
+      if (staticTarget) {
+        var top = staticTarget.getBoundingClientRect().top + window.scrollY - 88;
+        jumpDest = Math.max(0, top);
+        window.scrollTo({ top: jumpDest, behavior: "smooth" });
+        releaseLockIfArrived();
+      }
       return;
     }
-    var chapter = CHAPTERS[id - 1];
-    if (!chapter || !runway) return;
-    var max = runway.offsetHeight - window.innerHeight;
-    var dest = chapter.start * max + (id === 1 ? 0 : 8);
-    window.scrollTo({ top: dest, behavior: "auto" });
+    if (!runway) return;
+    var dest = chapter.settle * runwayMax();
+    if (chapter.id === 1) dest = 0;
+    if (chapter.id === 6) dest = Math.max(dest, runwayMax());
+    jumpDest = dest;
+    window.scrollTo({ top: dest, behavior: "smooth" });
     targetProgress = readScrollProgress();
+    releaseLockIfArrived();
   }
 
   function renderFilmstrips() {
@@ -346,9 +442,11 @@
     document.documentElement.classList.add("js-motion");
     targetProgress = readScrollProgress();
     smoothProgress = targetProgress;
-    applyScene(smoothProgress);
+    applyScene(smoothProgress, targetProgress);
     window.addEventListener("scroll", onScroll, { passive: true });
+    window.addEventListener("scrollend", onScrollEnd);
     window.addEventListener("resize", onScroll);
+    syncNavFromScroll();
     if (!rafId) rafId = window.requestAnimationFrame(tick);
   }
 
@@ -356,6 +454,7 @@
     motionOn = false;
     document.documentElement.classList.remove("js-motion");
     window.removeEventListener("scroll", onScroll);
+    window.removeEventListener("scrollend", onScrollEnd);
     window.removeEventListener("resize", onScroll);
     if (rafId) {
       window.cancelAnimationFrame(rafId);
@@ -363,10 +462,30 @@
     }
   }
 
+  function startReduceNav() {
+    if (reduceScrollBound) return;
+    reduceScrollBound = true;
+    window.addEventListener("scroll", onReduceScroll, { passive: true });
+    window.addEventListener("scrollend", onScrollEnd);
+    window.addEventListener("resize", onReduceScroll);
+    syncNavFromScroll();
+  }
+
+  function stopReduceNav() {
+    if (!reduceScrollBound) return;
+    reduceScrollBound = false;
+    window.removeEventListener("scroll", onReduceScroll);
+    window.removeEventListener("scrollend", onScrollEnd);
+    window.removeEventListener("resize", onReduceScroll);
+  }
+
   function syncMotionPreference() {
+    lockedChapter = 0;
     if (REDUCE.matches) {
       stopMotion();
+      startReduceNav();
     } else {
+      stopReduceNav();
       startMotion();
     }
   }
