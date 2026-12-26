@@ -774,8 +774,4 @@ h2 {
     transform: none !important;
     transition: none !important;
   }
-
-  .chapter-rail {
-    display: none;
-  }
 }
