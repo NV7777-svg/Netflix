@@ -4,284 +4,155 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Netflix Content Strategy Studio · Independent Power BI case study</title>
-  <meta name="description" content="Independent Power BI portfolio: where to test Netflix promotion using 2025 public engagement data. Scroll the report, watch the walkthrough, or download the .pbix.">
+  <meta name="description" content="Independent Power BI portfolio: where to test Netflix promotion using 2025 public engagement data. Review the findings, watch the walkthrough, or download the .pbix.">
   <meta name="theme-color" content="#0b0b0b">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Newsreader:opsz,wght@6..72,500;6..72,600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="styles.css?v=20261226-2">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
-  <script>
-    if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-      document.documentElement.classList.add("js-motion");
-    }
-  </script>
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
 
-  <header class="hud" id="hud">
-    <div class="hud-top">
-      <a class="crumb" href="#chapter-1">NV7777 <span>/</span> Content Strategy Studio</a>
-      <div class="hud-chapter">
-        <p class="chapter-count" id="chapter-count" aria-live="polite">01 / 06</p>
-        <nav class="chapter-rail" aria-label="Chapters">
-          <button type="button" class="rail-dot is-active" data-jump="1" aria-label="Chapter 01, portal"></button>
-          <button type="button" class="rail-dot" data-jump="2" aria-label="Chapter 02, hours and views"></button>
-          <button type="button" class="rail-dot" data-jump="3" aria-label="Chapter 03, catalog"></button>
-          <button type="button" class="rail-dot" data-jump="4" aria-label="Chapter 04, financial hurdle"></button>
-          <button type="button" class="rail-dot" data-jump="5" aria-label="Chapter 05, walkthrough"></button>
-          <button type="button" class="rail-dot" data-jump="6" aria-label="Chapter 06, artifacts"></button>
-        </nav>
-      </div>
-    </div>
-    <div class="hud-bottom">
-      <p class="next-hint" id="next-hint">Scroll into the report</p>
-      <div class="hud-links">
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="#hero">NV7777 / Content Strategy Studio</a>
+      <nav class="header-links" aria-label="Site">
         <a href="https://github.com/NV7777-svg/Netflix" target="_blank" rel="noopener noreferrer">GitHub</a>
-        <a href="downloads/Netflix-Portfolio.pbix" download>Netflix-Portfolio.pbix</a>
-      </div>
+        <a href="downloads/Netflix-Portfolio.pbix" download>Download</a>
+      </nav>
     </div>
   </header>
 
-  <div id="main">
-    <div class="experience" id="experience">
-      <div class="runway" id="runway">
-        <div class="stage" id="stage">
-          <div class="scene" id="scene">
-          <div class="atmosphere" aria-hidden="true">
-            <div class="glow glow-red"></div>
-            <div class="glow glow-ice"></div>
-            <div class="dot-matrix"></div>
-            <div class="vignette"></div>
-          </div>
-
-          <div class="world" id="world">
-            <figure class="plane plane-portal" data-plane="portal">
-              <img src="video/netflix-demo-cover.png" width="1920" height="1080" alt="Walkthrough cover for the Netflix Content Strategy Power BI report, showing H2 2025 titles including Wednesday, Stranger Things 5, and KPop Demon Hunters.">
-            </figure>
-            <figure class="plane plane-report" data-plane="briefing">
-              <img src="screenshots/10-briefing.png" width="2720" height="1600" alt="Executive briefing page: Where should the next test go? Headline metrics 95.45B hours, 74.1% TV hours, 51.1% matched entries, and 8.95% top 10 film views.">
-            </figure>
-            <figure class="plane plane-report" data-plane="franchise">
-              <img src="screenshots/15-franchise.png" width="2720" height="1600" alt="Franchise page for Stranger Things showing season one views rising from 14.3 million in H1 2025 to 56.6 million in H2 2025.">
-            </figure>
-            <figure class="plane plane-report" data-plane="simulator">
-              <img src="screenshots/11-simulator.png" width="2720" height="1600" alt="Investment simulator with a $100 million test budget, 70 percent TV allocation, $70 million for TV shows and $30 million for movies.">
-            </figure>
-          </div>
-
-          <article class="copy copy-portal" data-copy="1" id="chapter-1">
-            <p class="overline">Independent portfolio · July–December 2025</p>
-            <h1>Where should the next campaign run?</h1>
-            <ul class="points">
-              <li>Independent Power BI study of Netflix’s 2025 public engagement data.</li>
-              <li>Scroll through the framed report to enter the findings, walkthrough, and workbook.</li>
-            </ul>
-          </article>
-
-          <article class="copy copy-chapter" data-copy="2" id="chapter-2">
-            <p class="overline">Finding 01 · Hours and views</p>
-            <h2>Series lead on time. Films lead on views.</h2>
-            <ul class="points">
-              <li><strong>95.45 billion</strong> ranked hours; series contributed <strong>70.73 billion (74.1%)</strong>.</li>
-              <li>Films delivered <strong>13.85 billion of 24.19 billion</strong> views (<strong>57.2%</strong>).</li>
-              <li>Top 10 films took <strong>8.95%</strong> of film views; top 10 TV entries took <strong>6.68%</strong>.</li>
-              <li>The ranked set covers <strong>16,468</strong> titles and seasons.</li>
-            </ul>
-          </article>
-
-          <article class="copy copy-chapter" data-copy="3" id="chapter-3">
-            <p class="overline">Finding 02 · Catalog</p>
-            <h2>Look again at the back catalog.</h2>
-            <ul class="points">
-              <li><strong>13,409</strong> entries matched across halves; <strong>6,848</strong> held or grew views (<strong>51.1%</strong>).</li>
-              <li>Stranger Things season one rose from <strong>14.3 million</strong> to <strong>56.6 million</strong> views.</li>
-              <li>Season five posted <strong>93.5 million</strong>, versus season four’s <strong>43.0 million</strong> in the same half.</li>
-            </ul>
-          </article>
-
-          <article class="copy copy-chapter" data-copy="4" id="chapter-4">
-            <p class="overline">Finding 03 · Test design</p>
-            <h2>Require a financial hurdle.</h2>
-            <ul class="points">
-              <li>Hypothetical <strong>$100 million</strong> test: <strong>$70 million</strong> series, <strong>$30 million</strong> films.</li>
-              <li>At <strong>$2</strong> per incremental start, break-even needs <strong>35 million</strong> TV starts and <strong>15 million</strong> movie starts.</li>
-              <li>At $1, those hurdles double.</li>
-            </ul>
-          </article>
-
-          <section class="panel panel-reel" data-copy="5" id="chapter-5" aria-labelledby="reel-title">
-            <div class="panel-head">
-              <p class="overline">Walkthrough · 59 seconds</p>
-              <h2 id="reel-title">Inspect the report in motion, then page by page.</h2>
-              <ul class="points">
-                <li>Recorded in Power BI Desktop at 1080p and 30 fps.</li>
-                <li>Timed captions follow the spoken narration.</li>
-                <li>The filmstrip holds all 19 high-resolution renders.</li>
-              </ul>
-            </div>
-            <div class="video-frame">
-              <video controls preload="metadata" poster="video/netflix-demo-cover.png" width="1920" height="1080">
-                <source src="video/netflix-demo.mp4" type="video/mp4">
-                <track kind="captions" src="video/netflix-demo.vtt" srclang="en" label="English" default>
-                <a href="video/netflix-demo.mp4">Download the MP4 walkthrough</a>
-              </video>
-            </div>
-            <div class="reel" data-filmstrip>
-              <div class="reel-toolbar">
-                <div class="filters" role="tablist" aria-label="Filter report pages">
-                  <button type="button" class="filter is-active" data-filter="all" aria-pressed="true">All 19</button>
-                  <button type="button" class="filter" data-filter="catalog" aria-pressed="false">Catalog</button>
-                  <button type="button" class="filter" data-filter="strategy" aria-pressed="false">Strategy</button>
-                  <button type="button" class="filter" data-filter="detail" aria-pressed="false">Detail</button>
-                </div>
-                <p class="reel-meta">2,720 × 1,600 renders</p>
-              </div>
-              <div class="filmstrip" tabindex="0" aria-label="Report page filmstrip"></div>
-            </div>
-          </section>
-
-          <section class="panel panel-finale" data-copy="6" id="chapter-6" aria-labelledby="finale-title">
-            <p class="overline">Artifacts · Public snapshot</p>
-            <h2 id="finale-title">Open the workbook, then audit the build.</h2>
-            <ul class="points">
-              <li>Open Netflix-Portfolio.pbix in Power BI Desktop for Windows.</li>
-              <li>The data is embedded, so the report opens without a refresh.</li>
-              <li>Remote artwork needs internet access. Use Ctrl+click on navigation buttons in Desktop.</li>
-            </ul>
-            <div class="artifact">
-              <a class="btn btn-primary" href="downloads/Netflix-Portfolio.pbix" download>Download Netflix-Portfolio.pbix</a>
-              <p class="artifact-meta"><span>40.2 MB</span> · <span>40,203,076 bytes</span></p>
-              <p class="checksum-label">SHA-256</p>
-              <p class="checksum">53de3bdd94497ccd87ca9b21f66c7859e22eca6841606d2a05d37d2b228681b4</p>
-            </div>
-            <nav class="artifact-links" aria-label="Project files">
-              <a href="sql/README.md">DuckDB SQL</a>
-              <a href="dax/README.md">DAX</a>
-              <a href="CASE-STUDY.md">Case study</a>
-              <a href="QA.md">QA</a>
-              <a href="video/netflix-demo.mp4">MP4</a>
-              <a href="video/netflix-demo.vtt">Captions</a>
-            </nav>
-            <div class="credits">
-              <p class="sources">
-                <a href="https://about.netflix.com/en/news/what-we-watched-the-first-half-of-2025" target="_blank" rel="noopener noreferrer">Netflix H1 2025</a>
-                <a href="https://about.netflix.com/en/news/what-we-watched-the-second-half-of-2025" target="_blank" rel="noopener noreferrer">Netflix H2 2025</a>
-                <a href="https://www.netflix.com/tudum/top10/data/all-weeks-countries.tsv" target="_blank" rel="noopener noreferrer">Country Top 10</a>
-                <a href="https://www.tvmaze.com/api" target="_blank" rel="noopener noreferrer">TVmaze</a>
-                <a href="https://www.naturalearthdata.com/" target="_blank" rel="noopener noreferrer">Natural Earth</a>
-                <a href="https://www.themoviedb.org/" target="_blank" rel="noopener noreferrer">TMDB</a>
-              </p>
-              <ul class="points">
-                <li>This product uses the TMDB API but is not endorsed or certified by TMDB.</li>
-                <li>Netflix trademarks, posters, and other third-party artwork belong to their respective owners. This project is unaffiliated with Netflix.</li>
-                <li>TVmaze metadata is used under CC BY-SA.</li>
-              </ul>
-            </div>
-          </section>
-          </div>
+  <main id="main" class="static-flow">
+    <section class="hero wrap" id="hero">
+      <div class="hero-copy">
+        <p class="label">Independent portfolio · July–December 2025</p>
+        <h1>Where should the next test go?</h1>
+        <p class="lede">Independent Power BI study of Netflix’s 2025 public engagement data, from ranked hours and views to a downloadable workbook.</p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="downloads/Netflix-Portfolio.pbix" download>Download</a>
+          <a class="btn btn-outline" href="https://github.com/NV7777-svg/Netflix" target="_blank" rel="noopener noreferrer">GitHub</a>
         </div>
       </div>
-    </div>
+      <button type="button" class="shot hero-shot" data-shot="10-briefing.png" data-title="10 · Executive Briefing" data-alt="Executive briefing page: Where should the next test go? Headline metrics 95.45B hours, 74.1% TV hours, 51.1% matched entries, and 8.95% top 10 film views.">
+        <img src="screenshots/10-briefing.png" width="2720" height="1600" alt="Executive briefing page: Where should the next test go? Headline metrics 95.45B hours, 74.1% TV hours, 51.1% matched entries, and 8.95% top 10 film views.">
+      </button>
+    </section>
 
-    <div class="static-flow" id="static-flow">
-      <section class="static-section" id="static-1">
-        <p class="overline">Independent portfolio · July–December 2025</p>
-        <h1>Where should the next campaign run?</h1>
-        <ul class="points">
-          <li>Independent Power BI study of Netflix’s 2025 public engagement data.</li>
-          <li>The findings below use the same public records as the downloadable workbook.</li>
-        </ul>
-        <figure class="static-figure">
-          <img src="video/netflix-demo-cover.png" width="1920" height="1080" alt="Walkthrough cover for the Netflix Content Strategy Power BI report, showing H2 2025 titles including Wednesday, Stranger Things 5, and KPop Demon Hunters.">
-        </figure>
-      </section>
+    <section class="finding wrap" id="finding-01">
+      <p class="label">Finding 01 · Hours and views</p>
+      <h2>Series lead on time. Films lead on views.</h2>
+      <p class="takeaway">Of 95.45 billion ranked hours, series contributed 70.73 billion, while films delivered 13.85 billion of 24.19 billion views.</p>
+      <div class="kpis">
+        <article class="kpi">
+          <p class="kpi-value">74.1%</p>
+          <p class="kpi-label">series share of hours</p>
+        </article>
+        <article class="kpi">
+          <p class="kpi-value">57.2%</p>
+          <p class="kpi-label">film share of views</p>
+        </article>
+        <article class="kpi">
+          <p class="kpi-value">16,468</p>
+          <p class="kpi-label">titles and seasons</p>
+        </article>
+      </div>
+      <button type="button" class="shot" data-shot="10-briefing.png" data-title="10 · Executive Briefing" data-alt="Executive briefing page: Where should the next test go? Headline metrics 95.45B hours, 74.1% TV hours, 51.1% matched entries, and 8.95% top 10 film views.">
+        <img src="screenshots/10-briefing.png" width="2720" height="1600" alt="Executive briefing page: Where should the next test go? Headline metrics 95.45B hours, 74.1% TV hours, 51.1% matched entries, and 8.95% top 10 film views.">
+      </button>
+    </section>
 
-      <section class="static-section" id="static-2">
-        <p class="overline">Finding 01 · Hours and views</p>
-        <h2>Series lead on time. Films lead on views.</h2>
-        <ul class="points">
-          <li><strong>95.45 billion</strong> ranked hours; series contributed <strong>70.73 billion (74.1%)</strong>.</li>
-          <li>Films delivered <strong>13.85 billion of 24.19 billion</strong> views (<strong>57.2%</strong>).</li>
-          <li>Top 10 films took <strong>8.95%</strong> of film views; top 10 TV entries took <strong>6.68%</strong>.</li>
-          <li>The ranked set covers <strong>16,468</strong> titles and seasons.</li>
-        </ul>
-        <figure class="static-figure">
-          <img src="screenshots/10-briefing.png" width="2720" height="1600" alt="Executive briefing page: Where should the next test go? Headline metrics 95.45B hours, 74.1% TV hours, 51.1% matched entries, and 8.95% top 10 film views.">
-        </figure>
-      </section>
+    <section class="finding wrap" id="finding-02">
+      <p class="label">Finding 02 · Catalog</p>
+      <h2>Look again at the back catalog.</h2>
+      <p class="takeaway">Of 13,409 entries matched across halves, 6,848 held or grew views, and Stranger Things season one rose from 14.3 million to 56.6 million views.</p>
+      <div class="kpis">
+        <article class="kpi">
+          <p class="kpi-value">51.1%</p>
+          <p class="kpi-label">of matched entries held or grew views</p>
+        </article>
+        <article class="kpi">
+          <p class="kpi-value">14.3M to 56.6M</p>
+          <p class="kpi-label">Stranger Things S1 views</p>
+        </article>
+        <article class="kpi">
+          <p class="kpi-value">13,409</p>
+          <p class="kpi-label">matched entries</p>
+        </article>
+      </div>
+      <button type="button" class="shot" data-shot="15-franchise.png" data-title="15 · Franchise" data-alt="Franchise page for Stranger Things showing season one views rising from 14.3 million in H1 2025 to 56.6 million in H2 2025.">
+        <img src="screenshots/15-franchise.png" width="2720" height="1600" alt="Franchise page for Stranger Things showing season one views rising from 14.3 million in H1 2025 to 56.6 million in H2 2025.">
+      </button>
+    </section>
 
-      <section class="static-section" id="static-3">
-        <p class="overline">Finding 02 · Catalog</p>
-        <h2>Look again at the back catalog.</h2>
-        <ul class="points">
-          <li><strong>13,409</strong> entries matched across halves; <strong>6,848</strong> held or grew views (<strong>51.1%</strong>).</li>
-          <li>Stranger Things season one rose from <strong>14.3 million</strong> to <strong>56.6 million</strong> views.</li>
-          <li>Season five posted <strong>93.5 million</strong>, versus season four’s <strong>43.0 million</strong> in the same half.</li>
-        </ul>
-        <figure class="static-figure">
-          <img src="screenshots/15-franchise.png" width="2720" height="1600" alt="Franchise page for Stranger Things showing season one views rising from 14.3 million in H1 2025 to 56.6 million in H2 2025.">
-        </figure>
-      </section>
+    <section class="finding wrap" id="finding-03">
+      <p class="label">Finding 03 · Hypothetical, at $2 per incremental start</p>
+      <h2>Require a financial hurdle.</h2>
+      <p class="takeaway">A hypothetical $100 million test starts at $70 million for series and $30 million for films, and needs 35 million TV starts and 15 million movie starts to break even at $2 per incremental start.</p>
+      <div class="kpis">
+        <article class="kpi">
+          <p class="kpi-value">$70M / $30M</p>
+          <p class="kpi-label">series and film split</p>
+        </article>
+        <article class="kpi">
+          <p class="kpi-value">35M</p>
+          <p class="kpi-label">TV starts to break even</p>
+        </article>
+        <article class="kpi">
+          <p class="kpi-value">15M</p>
+          <p class="kpi-label">film starts to break even</p>
+        </article>
+      </div>
+      <button type="button" class="shot" data-shot="11-simulator.png" data-title="11 · Investment Simulator" data-alt="Investment simulator with a $100 million test budget, 70 percent TV allocation, $70 million for TV shows and $30 million for movies.">
+        <img src="screenshots/11-simulator.png" width="2720" height="1600" alt="Investment simulator with a $100 million test budget, 70 percent TV allocation, $70 million for TV shows and $30 million for movies.">
+      </button>
+    </section>
 
-      <section class="static-section" id="static-4">
-        <p class="overline">Finding 03 · Test design</p>
-        <h2>Require a financial hurdle.</h2>
-        <ul class="points">
-          <li>Hypothetical <strong>$100 million</strong> test: <strong>$70 million</strong> series, <strong>$30 million</strong> films.</li>
-          <li>At <strong>$2</strong> per incremental start, break-even needs <strong>35 million</strong> TV starts and <strong>15 million</strong> movie starts.</li>
-          <li>At $1, those hurdles double.</li>
-        </ul>
-        <figure class="static-figure">
-          <img src="screenshots/11-simulator.png" width="2720" height="1600" alt="Investment simulator with a $100 million test budget, 70 percent TV allocation, $70 million for TV shows and $30 million for movies.">
-        </figure>
-      </section>
-
-      <section class="static-section" id="static-5">
-        <p class="overline">Walkthrough · 59 seconds</p>
-        <h2>Inspect the report in motion, then page by page.</h2>
-        <ul class="points">
-          <li>Recorded in Power BI Desktop at 1080p and 30 fps.</li>
-          <li>Timed captions follow the spoken narration.</li>
-          <li>The filmstrip holds all 19 high-resolution renders.</li>
-        </ul>
-        <div class="video-frame">
-          <video controls preload="metadata" poster="video/netflix-demo-cover.png" width="1920" height="1080">
-            <source src="video/netflix-demo.mp4" type="video/mp4">
-            <track kind="captions" src="video/netflix-demo.vtt" srclang="en" label="English" default>
-            <a href="video/netflix-demo.mp4">Download the MP4 walkthrough</a>
-          </video>
-        </div>
-        <div class="reel" data-filmstrip>
-          <div class="reel-toolbar">
-            <div class="filters" role="tablist" aria-label="Filter report pages">
-              <button type="button" class="filter is-active" data-filter="all" aria-pressed="true">All 19</button>
-              <button type="button" class="filter" data-filter="catalog" aria-pressed="false">Catalog</button>
-              <button type="button" class="filter" data-filter="strategy" aria-pressed="false">Strategy</button>
-              <button type="button" class="filter" data-filter="detail" aria-pressed="false">Detail</button>
-            </div>
-            <p class="reel-meta">2,720 × 1,600 renders</p>
+    <section class="walkthrough wrap" id="walkthrough">
+      <p class="label">Walkthrough · 59 seconds</p>
+      <h2>Inspect the report in motion, then page by page.</h2>
+      <p class="takeaway">The recording was made in Power BI Desktop at 1080p and 30 fps, with timed captions that follow the spoken narration.</p>
+      <div class="video-frame">
+        <video controls preload="metadata" poster="video/netflix-demo-cover.png" width="1920" height="1080">
+          <source src="video/netflix-demo.mp4" type="video/mp4">
+          <track kind="captions" src="video/netflix-demo.vtt" srclang="en" label="English" default>
+          <a href="video/netflix-demo.mp4">Download the MP4 walkthrough</a>
+        </video>
+      </div>
+      <div class="gallery" data-gallery>
+        <div class="gallery-toolbar">
+          <div class="filters" role="tablist" aria-label="Filter report pages">
+            <button type="button" class="filter is-active" data-filter="all" aria-pressed="true">All 19</button>
+            <button type="button" class="filter" data-filter="catalog" aria-pressed="false">Catalog</button>
+            <button type="button" class="filter" data-filter="strategy" aria-pressed="false">Strategy</button>
+            <button type="button" class="filter" data-filter="detail" aria-pressed="false">Detail</button>
           </div>
-          <div class="filmstrip" tabindex="0" aria-label="Report page filmstrip"></div>
+          <p class="gallery-meta">2,720 × 1,600 renders</p>
         </div>
-      </section>
+        <div class="gallery-grid" id="gallery-grid"></div>
+      </div>
+    </section>
 
-      <section class="static-section" id="static-6">
-        <p class="overline">Artifacts · Public snapshot</p>
-        <h2>Open the workbook, then audit the build.</h2>
-        <ul class="points">
-          <li>Open Netflix-Portfolio.pbix in Power BI Desktop for Windows.</li>
-          <li>The data is embedded, so the report opens without a refresh.</li>
-          <li>Remote artwork needs internet access. Use Ctrl+click on navigation buttons in Desktop.</li>
-        </ul>
-        <div class="artifact">
-          <a class="btn btn-primary" href="downloads/Netflix-Portfolio.pbix" download>Download Netflix-Portfolio.pbix</a>
-          <p class="artifact-meta"><span>40.2 MB</span> · <span>40,203,076 bytes</span></p>
-          <p class="checksum-label">SHA-256</p>
+    <section class="downloads wrap" id="downloads">
+      <p class="label">Downloads · Public snapshot</p>
+      <h2>Open the workbook, then audit the build.</h2>
+      <p class="takeaway">Open Netflix-Portfolio.pbix in Power BI Desktop for Windows. The data is embedded, so the report opens without a refresh. Remote artwork needs internet access. Use Ctrl+click on navigation buttons in Desktop.</p>
+      <div class="download-card">
+        <a class="btn btn-primary" href="downloads/Netflix-Portfolio.pbix" download>Download Netflix-Portfolio.pbix</a>
+        <p class="file-size">40.2 MB · 40,203,076 bytes</p>
+        <details>
+          <summary>SHA-256 checksum</summary>
           <p class="checksum">53de3bdd94497ccd87ca9b21f66c7859e22eca6841606d2a05d37d2b228681b4</p>
-        </div>
-        <nav class="artifact-links" aria-label="Project files">
+        </details>
+      </div>
+    </section>
+
+    <footer class="site-footer wrap">
+      <section class="footer-group">
+        <h2>Project links</h2>
+        <nav class="link-row" aria-label="Project files">
           <a href="sql/README.md">DuckDB SQL</a>
           <a href="dax/README.md">DAX</a>
           <a href="CASE-STUDY.md">Case study</a>
@@ -289,24 +160,26 @@
           <a href="video/netflix-demo.mp4">MP4</a>
           <a href="video/netflix-demo.vtt">Captions</a>
         </nav>
-        <div class="credits">
-          <p class="sources">
-            <a href="https://about.netflix.com/en/news/what-we-watched-the-first-half-of-2025" target="_blank" rel="noopener noreferrer">Netflix H1 2025</a>
-            <a href="https://about.netflix.com/en/news/what-we-watched-the-second-half-of-2025" target="_blank" rel="noopener noreferrer">Netflix H2 2025</a>
-            <a href="https://www.netflix.com/tudum/top10/data/all-weeks-countries.tsv" target="_blank" rel="noopener noreferrer">Country Top 10</a>
-            <a href="https://www.tvmaze.com/api" target="_blank" rel="noopener noreferrer">TVmaze</a>
-            <a href="https://www.naturalearthdata.com/" target="_blank" rel="noopener noreferrer">Natural Earth</a>
-            <a href="https://www.themoviedb.org/" target="_blank" rel="noopener noreferrer">TMDB</a>
-          </p>
-          <ul class="points">
-            <li>This product uses the TMDB API but is not endorsed or certified by TMDB.</li>
-            <li>Netflix trademarks, posters, and other third-party artwork belong to their respective owners. This project is unaffiliated with Netflix.</li>
-            <li>TVmaze metadata is used under CC BY-SA.</li>
-          </ul>
-        </div>
       </section>
-    </div>
-  </div>
+      <section class="footer-group">
+        <h2>Data sources</h2>
+        <nav class="link-row" aria-label="Data sources">
+          <a href="https://about.netflix.com/en/news/what-we-watched-the-first-half-of-2025" target="_blank" rel="noopener noreferrer">Netflix H1 2025</a>
+          <a href="https://about.netflix.com/en/news/what-we-watched-the-second-half-of-2025" target="_blank" rel="noopener noreferrer">Netflix H2 2025</a>
+          <a href="https://www.netflix.com/tudum/top10/data/all-weeks-countries.tsv" target="_blank" rel="noopener noreferrer">Country Top 10</a>
+          <a href="https://www.tvmaze.com/api" target="_blank" rel="noopener noreferrer">TVmaze</a>
+          <a href="https://www.naturalearthdata.com/" target="_blank" rel="noopener noreferrer">Natural Earth</a>
+          <a href="https://www.themoviedb.org/" target="_blank" rel="noopener noreferrer">TMDB</a>
+        </nav>
+      </section>
+      <section class="footer-group">
+        <h2>Legal</h2>
+        <p>This product uses the TMDB API but is not endorsed or certified by TMDB.</p>
+        <p>Netflix trademarks, posters, and other third-party artwork belong to their respective owners. This project is unaffiliated with Netflix.</p>
+        <p>TVmaze metadata is used under CC BY-SA.</p>
+      </section>
+    </footer>
+  </main>
 
   <div class="lightbox" id="lightbox" hidden>
     <div class="lightbox-backdrop" data-close-lightbox></div>
@@ -322,14 +195,6 @@
       </div>
     </div>
   </div>
-
-  <noscript>
-    <style>
-      .experience { display: none !important; }
-      .static-flow { display: block !important; }
-      .js-motion .experience { display: none !important; }
-    </style>
-  </noscript>
 
   <script src="app.js"></script>
 </body>
