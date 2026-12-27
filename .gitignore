@@ -38,3 +38,8 @@ service_account.json
 .aws/
 .ssh/
 .gnupg/
+
+# Local reproduction only; never publish downloaded data or derived outputs
+/staging/
+.venv/
+__pycache__/

@@ -1,7 +1,7 @@
 -- DuckDB. Run from the Netflix folder after converting the two worksheets.
 create temp table clean as
 select kind, trim(title) title, availability, try_cast(released as date) premiere,
-try_cast(hours as bigint) watched, runtime, try_cast(plays as bigint) views
+try_cast(hours as bigint) watched, runtime, try_cast(plays as bigint) AS views
 from read_csv('source.csv',all_varchar=true)
 where try_cast(hours as bigint)>0;
 create temp table ranked as
@@ -15,7 +15,7 @@ sum(views) over(partition by kind) format_views,
 sum(watched) over(partition by kind) format_hours
 from titles;
 copy (select * from ranked order by kind,place) to 'Titles.csv' (header);
-copy (select kind,cohort,count(*) entries,sum(views) views,sum(watched) as hrs,median(views) typical_views,
+copy (select kind,cohort,count(*) entries,sum(views) AS views,sum(watched) as hrs,median(views) typical_views,
 sum(views) filter(place<=10) top_ten_views from ranked group by grouping sets ((kind,cohort),(kind)) order by 1,2) to 'Cohorts.csv' (header);
 copy (select kind, sum(watched) total_hours,sum(watched) filter(title in ('Other Movies','Other Shows')) other_hours from clean group by kind) to 'Hours.csv' (header);
 

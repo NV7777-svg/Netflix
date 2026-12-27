@@ -4,7 +4,7 @@
 
 If GitHub shows the file page, choose **Download raw file**. If you downloaded the repository as a ZIP, extract it first.
 
-Open Netflix-Portfolio.pbix in Power BI Desktop on Windows. Start on Studio and Ctrl+click a destination. The imported data works without refresh. A refresh will look for staging files on the author’s machine. Cancel it and reopen the saved snapshot if prompted for missing CSV files.
+Open Netflix-Portfolio.pbix in Power BI Desktop on Windows. Start on Studio and Ctrl+click a destination. The imported data works without refresh. A refresh will look for staging files on the author’s machine. Cancel it and reopen the saved snapshot if prompted for missing CSV files. See the [data-only reproduction and Desktop refresh guide](../sql/) to rebuild the analytical core without the original artwork and enrichment. Full native refresh of the original PBIX has not been validated.
 
 Internet access is needed for remote posters. If your environment blocks custom visuals, the [screenshots](../screenshots/) and [video](../video/netflix-demo.mp4) show the report in use.
 

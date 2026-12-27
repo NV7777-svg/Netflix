@@ -33,7 +33,7 @@ Series accounted for **74.1% of ranked hours**, while films delivered **57.2% of
 
 **[Download Netflix-Portfolio.pbix](downloads/Netflix-Portfolio.pbix?raw=true)** · 40.2 MB · Public · [Download help and checksum](downloads/)
 
-Open the downloaded file in Power BI Desktop for Windows. The data is embedded, so you can explore the report immediately without refreshing or signing in to a hosted report. Remote artwork needs internet access. Use Ctrl+click on navigation buttons in Desktop. Refresh requires local staging files that are excluded from this repository.
+Open the downloaded file in Power BI Desktop for Windows. The data is embedded, so you can explore the report immediately without refreshing or signing in to a hosted report. Remote artwork needs internet access. Use Ctrl+click on navigation buttons in Desktop. Refresh requires local staging files. The new [public-data reproduction guide](sql/) rebuilds the analytical tables from official sources, without artwork; the original enriched PBIX is still a snapshot.
 
 1. Start at **Studio → Briefing** for the decision, then open **Simulator** to challenge the budget assumptions.
 2. Try **Franchise** and search for Bridgerton. Choose the series, click a season poster and switch views to hours.
@@ -44,7 +44,7 @@ Open the downloaded file in Power BI Desktop for Windows. The data is embedded, 
 
 ## Build
 
-[DuckDB SQL](sql/) covers source cleaning, ranking, sample pair comparisons, period matching and geography. [DAX samples](dax/) include a scenario measure and ordered HTML assembly. These excerpts document the workflow and require staged inputs. The report combines native filters and page actions with HTML, CSS and SVG.
+[DuckDB SQL](sql/) covers source cleaning, ranking, sample pair comparisons, period matching and geography. [DAX samples](dax/) include a scenario measure and ordered HTML assembly. Run the [reproduction pipeline](sql/) to download, validate and stage the official public inputs and execute the analytical SQL with reproducible hashes. The fixture test runs offline. The report combines native filters and page actions with HTML, CSS and SVG.
 
 ## Sources and credits
 
